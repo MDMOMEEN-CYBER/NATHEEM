@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Cinematic Celebrity Portfolio by NATHEEM J. Capturing Icons Through a Cinematic Lens.">
+    <title>Celebrity Portfolio | NATHEEM J</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Celebrity Page Dark Luxury UI specific styles */
+        body {
+            background-color: #050505;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Nav Override */
+        header {
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        nav ul.nav-links li a:hover {
+            color: #d4af37;
+        }
+
+        /* Hero Parallax Section */
+        .celebrity-hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* Subtly darkened placeholder image for hero parallax */
+            background: linear-gradient(rgba(5, 5, 5, 0.5), rgba(5, 5, 5, 0.8)), url('assets/celebrity/IMG_8072.jpg') 50% 30% / cover;
+            background-attachment: fixed;
+            /* Parallax Effect */
+        }
+
+        .celebrity-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, #050505, transparent);
+            z-index: 1;
+        }
+
+        .celebrity-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeInLoad 1.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInLoad {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .celebrity-hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+        }
+
+        .celebrity-hero-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #eeeeee;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-inline: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .back-btn-container {
+            margin-bottom: 60px;
+            text-align: left;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #d4af37;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .back-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            transform: translateX(-5px);
+        }
+
+        .back-btn:hover::after {
+            width: 100%;
+            background: #fff;
+        }
+
+        /* Masonry / Responsive Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/5;
+            /* Cinematic portrait ratio */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+            filter: brightness(0.9) contrast(1.1);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 5, 5, 0.9) 0%, rgba(5, 5, 5, 0.2) 50%, rgba(5, 5, 5, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(1) contrast(1.1);
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-overlay i {
+            color: #d4af37;
+            font-size: 1.8rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1) 0.1s;
+        }
+
+        .gallery-item:hover .gallery-item-overlay i {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.98);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 4px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+            transform: scale(0.95);
+            transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: #d4af37;
+            transform: scale(1.1);
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer Overrides for Premium feel */
+        footer {
+            background-color: #050505;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .celebrity-hero-title {
+                font-size: 3rem;
+            }
+
+            .celebrity-hero-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .gallery-section {
+                padding-inline: 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            }
+
+            .lightbox-close {
+                top: 20px;
+                right: 20px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">NATHEEM J</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="mobile-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- Parallax Hero -->
+    <section class="celebrity-hero">
+        <div class="celebrity-hero-content">
+            <h1 class="celebrity-hero-title">Celebrity Portfolio</h1>
+            <p class="celebrity-hero-subtitle">Capturing Icons Through a Cinematic Lens</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="back-btn-container reveal">
+            <a href="index.html#portfolio" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Sample Celebrity Item 1 -->
+            <div class="gallery-item reveal">
+                <img src="assets/celebrity/IMG_0613.jpg" alt="Celebrity Portrait" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- Sample Celebrity Item 2 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.1s">
+                <img src="assets/celebrity/IMG_0650.jpg" alt="Celebrity Shoot" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- Sample Celebrity Item 3 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.2s">
+                <img src="assets/celebrity/IMG_0793.jpg" alt="Fashion Celebrity" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- Sample Celebrity Item 4 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.1s">
+                <img src="assets/celebrity/IMG_0800.jpg" alt="Celebrity Event" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- Sample Celebrity Item 5 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.2s">
+                <img src="assets/celebrity/IMG_0816.jpg" alt="Red Carpet" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- Sample Celebrity Item 6 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_0907.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 7 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_3046.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+            </div>
+            <!-- sample celebrity item 8 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_3050.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+
+            </div>
+            <!-- sample celebrity item 9 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_4841.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 10 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_4842.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 11 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_4843.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 12 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_6975.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 13 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_7670.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 14 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_7673.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 15 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_7674.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 16 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_7675.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 17 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_7676.JPG" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 18 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8004.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 19 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8006.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 20 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8018.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 21 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8023.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 22 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8042.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 23 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8046.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 24 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8049.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 25 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8052.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 26 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8053.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 27 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_8072.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+            <!-- sample celebrity item 28 -->
+            <div class="gallery-item reveal" style="transition-delay: 0.3s">
+                <img src="assets/celebrity/IMG_9675.jpg" alt="Editorial" loading="lazy">
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <i class="fa-solid fa-xmark lightbox-close" onclick="closeLightbox()"></i>
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Fullscreen Celebrity Portrait" class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/916383891852?text=Hi%20I%20saw%20your%20portfolio%20and%20I%20want%20to%20book%20a%20shoot"
+        target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="padding: 60px 20px;">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px; color: #d4af37;">NATHEEM J</div>
+                    <p style="color: #999;">Premium photography based out of INDIA, available for worldwide travel.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#portfolio">Portfolio</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p style="color: #999;">mnadheem887@gmail.com</p>
+                    <p style="color: #999;">+91 6383891852</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Me</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/nthmx7/"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/mohamed-natheem-8b95003b3/"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a
+                            href="https://wa.me/916383891852?text=Hi%20I%20saw%20your%20portfolio%20and%20I%20want%20to%20book%20a%20shoot"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"
+                style="border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; padding-top: 20px; text-align: center; color: #666;">
+                &copy; <span id="year"></span> NATHEEM J Photography. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Reveal Animations
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        setTimeout(reveal, 100);
+
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            setTimeout(() => { lightboxImg.src = ''; }, 500);
+            document.body.style.overflow = '';
+        }
+
+        // Close lightbox on click outside or escape key
+        lightbox.addEventListener('click', function (e) {
+            if (e.target !== lightboxImg) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinksList = document.querySelector('.nav-links');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinksList.classList.toggle('active');
+                const isExpanded = navLinksList.classList.contains('active');
+                mobileToggle.innerHTML = isExpanded
+                    ? '<i class="fa-solid fa-xmark"></i>'
+                    : '<i class="fa-solid fa-bars"></i>';
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Details</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #050505;
+            color: #fff;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Layout */
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 40px 0;
+            /* optional spacing */
+        }
+
+        /* Video */
+        .video-box {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .video-box video {
+            width: 90%;
+            border-radius: 10px;
+        }
+
+        /* Info */
+        .info-box {
+            width: 40%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-box h1 {
+            font-family: 'Playfair Display';
+            color: #d4af37;
+            font-size: 2.5rem;
+        }
+
+        .info-box p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        /* Back */
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            text-decoration: none;
+            border: 1px solid #d4af37;
+            padding: 10px 20px;
+        }
+
+        /* Mobile */
+        @media(max-width:768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .video-box,
+            .info-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="promotional.html" class="back">← Back</a>
+
+
+    <div class="container">
+
+
+        <div class="video-box">
+            <video controls autoplay id="videoPlayer">
+                <source id="videoSource" src="" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="info-box">
+            <h1 id="title">Video Title</h1>
+            <p id="desc"></p>
+        </div>
+
+
+
+    </div>
+
+    <script>
+        // GET URL
+        const params = new URLSearchParams(window.location.search);
+        const video = params.get("video");
+        const title = params.get("title");
+
+        // LOAD VIDEO (🔥 MAIN FIX)
+        if (video) {
+            document.getElementById("videoSource").src = "assets/" + video;
+            document.getElementById("videoPlayer").load();
+        }
+
+        // TITLE
+        if (title) {
+            document.getElementById("title").innerText = decodeURIComponent(title);
+        }
+
+        // DESCRIPTION
+        const descriptions = {
+            "3.mp4": "This promotional video was crafted to present the brand in a clean, modern, and visually engaging way. The focus of the shoot was to highlight the product through natural interactions and smooth cinematic storytelling. Every frame is designed to reflect simplicity, elegance, and real-world usability, ensuring the audience can easily connect with the brand. The visuals combine balanced lighting, subtle motion, and minimal composition to create a premium and refined viewing experience that enhances the brand’s identity.",
+            "IMG_7084.mp4": "This creative campaign video is designed to capture attention through dynamic visuals and expressive storytelling. The shoot emphasizes movement, energy, and artistic framing to create a visually striking output. Each shot is carefully composed to maintain a strong aesthetic while delivering a clear and engaging message. The video blends creativity with purpose, ensuring that it not only looks visually appealing but also communicates the brand’s personality in a bold and memorable way.",
+            "IMG_3173.mp4": "This video focuses on showcasing the product in a simple yet impactful manner. The concept revolves around highlighting key features, usability, and real-life applications through clean and well-structured visuals. The approach is minimal yet effective, ensuring that the audience’s attention remains on the product itself. With smooth transitions and balanced compositions, the video delivers a clear and professional representation of the product while maintaining a modern visual style.",
+            "s-1.mp4": "This cinematic brand story is built around emotion, depth, and storytelling. The video aims to create a deeper connection with the audience by focusing on mood, atmosphere, and visual narrative. Each frame is carefully designed to convey meaning, using lighting, composition, and motion to enhance the storytelling experience. The result is a powerful visual journey that reflects the brand’s identity while leaving a lasting impression on the viewer.",
+        }
+
+        if (video && descriptions[video]) {
+            document.getElementById("desc").innerText = descriptions[video];
+        }
+    </script>
+
+</body>
+
+</html>
